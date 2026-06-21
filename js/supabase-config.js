@@ -1,6 +1,11 @@
-// Anon key is safe in frontend code when Row Level Security is enabled.
-// Paste your key from Supabase → Project Settings → API Keys → Legacy → anon public
+// Column names must match Supabase Table Editor exactly (including capitals).
 window.SUPABASE_CONFIG = {
   url: 'https://lbbpjlvoozungrvscqgg.supabase.co',
   anonKey: 'sb_publishable_Sims5fyLEZQouQ73ggvnJw_Ca4IJH2f',
+  table: 'waitlistform',
+  columns: {
+    name: 'Name',
+    number: 'Number',
+    description: 'Description',
+  },
 };

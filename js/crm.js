@@ -13,6 +13,10 @@
   const crmDetail = document.getElementById('crm-detail');
   const detailClose = document.getElementById('detail-close');
 
+  const config = window.SUPABASE_CONFIG || {};
+  const TABLE = config.table || 'waitlistform';
+  const COL = config.columns || { name: 'Name', number: 'Number', description: 'Description' };
+
   let rows = [];
 
   function getClient() {
@@ -34,7 +38,15 @@
   }
 
   function getDescribeText(row) {
-    return row.description || row.describe_self || row.Description || '—';
+    return row[COL.description] || '—';
+  }
+
+  function getName(row) {
+    return row[COL.name] || '—';
+  }
+
+  function getNumber(row) {
+    return row[COL.number] || '—';
   }
 
   function formatDate(value) {
@@ -71,8 +83,8 @@
     rows.forEach(function (row, index) {
       const tr = document.createElement('tr');
       tr.innerHTML =
-        '<td>' + escapeHtml(row.name || '—') + '</td>' +
-        '<td>' + escapeHtml(row.number || '—') + '</td>' +
+        '<td>' + escapeHtml(getName(row)) + '</td>' +
+        '<td>' + escapeHtml(getNumber(row)) + '</td>' +
         '<td>' + escapeHtml(formatDate(row.created_at)) + '</td>';
       tr.addEventListener('click', function () {
         showDetail(index);
@@ -83,8 +95,8 @@
 
   function showDetail(index) {
     const row = rows[index];
-    document.getElementById('detail-name').textContent = row.name || '—';
-    document.getElementById('detail-number').textContent = row.number || '—';
+    document.getElementById('detail-name').textContent = getName(row);
+    document.getElementById('detail-number').textContent = getNumber(row);
     document.getElementById('detail-date').textContent = formatDate(row.created_at);
     document.getElementById('detail-describe').textContent = getDescribeText(row);
     tableWrap.hidden = true;
@@ -112,7 +124,7 @@
     try {
       const supabase = getClient();
       const { data, error } = await supabase
-        .from('waitlistform')
+        .from(TABLE)
         .select('*')
         .order('created_at', { ascending: false });
 
