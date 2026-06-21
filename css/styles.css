@@ -1023,6 +1023,20 @@ h3 {
   flex-wrap: wrap;
 }
 
+.form-submit-error {
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  font-size: 0.875rem;
+  color: var(--error);
+  background: rgba(240, 113, 120, 0.08);
+  border: 1px solid rgba(240, 113, 120, 0.35);
+  border-radius: var(--radius);
+}
+
+.form-submit-error[hidden] {
+  display: none;
+}
+
 .form-success {
   display: none;
   text-align: center;
