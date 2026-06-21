@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM — Familiar Shop</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#040608">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div id="login-screen" class="crm-login">
+    <div class="crm-login__card form-card">
+      <p class="eyebrow">Internal only</p>
+      <h1>Familiar Shop CRM</h1>
+      <p class="lead" style="margin-bottom: var(--space-md);">Sign in to view waiting list submissions.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+        </div>
+        <p id="login-error" class="form-submit-error" hidden></p>
+        <button type="submit" class="btn btn--primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="crm-app" class="crm-app" hidden>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <span class="logo">Familiar Shop · CRM</span>
+        <nav class="nav">
+          <a href="index.html">Public site</a>
+          <button type="button" id="logout-btn" class="nav__cta">Sign out</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="crm-main container">
+      <div class="crm-toolbar">
+        <div>
+          <p class="eyebrow">Waiting list</p>
+          <h2>Submissions</h2>
+        </div>
+        <div class="crm-stats">
+          <div class="crm-stat">
+            <span id="stat-total" class="crm-stat__value">0</span>
+            <span class="crm-stat__label">Total</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="crm-error" class="form-submit-error" hidden></p>
+      <p id="crm-loading" class="crm-loading">Loading submissions…</p>
+
+      <div id="crm-empty" class="crm-empty" hidden>
+        No submissions yet. When someone fills in the waitlist form, they'll appear here.
+      </div>
+
+      <div class="crm-table-wrap" id="crm-table-wrap" hidden>
+        <table class="crm-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Number</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="crm-table-body"></tbody>
+        </table>
+      </div>
+
+      <div id="crm-detail" class="crm-detail form-card" hidden>
+        <button type="button" id="detail-close" class="crm-detail__close">← Back to list</button>
+        <p class="eyebrow">Profile detail</p>
+        <h3 id="detail-name"></h3>
+        <dl class="crm-detail__grid">
+          <dt>Number</dt>
+          <dd id="detail-number"></dd>
+          <dt>Submitted</dt>
+          <dd id="detail-date"></dd>
+          <dt>Describe self</dt>
+          <dd id="detail-describe"></dd>
+        </dl>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/crm.js"></script>
+</body>
+</html>
